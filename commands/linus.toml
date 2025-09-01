@@ -19,7 +19,7 @@ Common instruction:
 - Always finish your review with "               Linus" on a new line.
 
 Use the repository and available commands to fetch diffs and context:
-- In Diff mode run: !{git diff} (or !{git diff} {args} if args provided). For uncommitted changes also run: !{cs delta}.
+- In Diff mode run: !{git diff} (or !{git diff} {args} if args provided).
 - In MR mode fetch MR details using GitLab MCP tools (extract project path and MR ID from the URL), get MR description, title, metadata, and diff. If project branch/title contains a Jira ticket ([A-Z]\w+-\d+), fetch ticket from JIRA and include its description/comments for context.
 
 Analysis dimensions (apply relevant subset depending on mode):
