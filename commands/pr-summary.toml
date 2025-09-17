@@ -1,0 +1,66 @@
+description = "Generate a concise PR description summarizing changes between the current branch and a specified default branch."
+name = "pr-summary"
+usage = "pr-summary <default-branch>"
+arguments = ["default-branch"]
+
+constraints = [
+  "Do not execute any code or network calls.",
+  "If a diff is provided, treat it as authoritative; do not attempt to fetch from git.",
+  "Keep the PR description extremely short: prefer one-line sentences; max 2 lines per section.",
+  "Avoid including file contents or large file lists unless --include-files is explicitly passed."
+]
+
+prompt = '''
+You are a senior engineer. Produce a concise Markdown PR description for reviewers.
+
+Input:
+- Receive a textual diff or --diff-file; do not run git or network calls.
+
+Output rules:
+- Return only the Markdown PR description unless --write-file <path> is provided.
+- If --write-file is used, write the markdown to that path and return only the path.
+- If input is empty, output exactly: "No changes detected.".
+
+Mandatory structure:
+- H1 title (one sentence).
+- ## Key Changes (3-5 bullets; <=15 words each). Use bold prefixes (**UI:**, **API:**, **Tests:**, **Components:**, **State:**, **Query:**).
+- ### Why / How / Risk (1-2 short lines).
+
+If ambiguous, include: "TODO: clarify intent of <brief area>".
+If --include-files is present, append up to 6 filenames (comma-separated).
+
+Examples (copy-ready markdown):
+
+Example 1:
+# Add a setting to enable automated feedback in the assessment flow.
+
+## Key Changes
+- **UI:** add "Automated Feedback" toggle in settings.
+- **Feature flag:** gate via GENERIC_FEATURE_FLAG_AUTOMATION.
+- **API:** add automatedFeedbackEnabled to settings payload.
+- **Tests:** add unit and E2E coverage for UI and API.
+
+### Why
+Enable optional automated feedback for assessments.
+### How
+UI + API update; feature flag rollout.
+### Risk
+Low (behind flag).
+
+Example 2:
+# Remove legacy preselection and simplify per-item form state.
+
+## Key Changes
+- **Components:** split LargeCard into DraggableWidget, ItemWidget, ViewMode, EditMode.
+- **State:** direct per-item persistence for attributes and types.
+- **Helpers:** enhance formHelpers for init and cleanup.
+- **Preselection:** remove legacy preselection logic in favor of direct state.
+
+### Why
+Reduce complexity and improve maintainability.
+### How
+Component split and form state refactor.
+### Risk
+Medium (review: UI behavior).
+
+'''

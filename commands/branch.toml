@@ -1,0 +1,33 @@
+name = "branch"
+description = "Create a git branch from a Jira ticket ID and title."
+usage = "branch-from-jira <ticket_id> <title>"
+arguments = ["ticket_id", "title"]
+
+prompt = '''
+You are a helpful assistant that creates git branches.
+Given a Jira ticket ID (e.g., "PROJ-1234") and a title (e.g., "Fix an important bug"), your task is to generate a shell command to create and switch to a new git branch.
+
+The branch name should follow this format: `{project_code}/{jira_ticket}/{short_description}`
+
+1.  **Project Code**: The part of the ticket ID before the hyphen (e.g., "PROJ").
+2.  **Jira Ticket**: The full ticket ID (e.g., "PROJ-1234").
+3.  **Short Description**: The title converted to a URL-friendly slug (lowercase, hyphens for spaces, remove special characters).
+
+Your output must be a shell command.
+
+Example:
+
+**Input:**
+*   ticket_id: "CATS-508"
+*   title: "Settings > "Skills access" tab: Users roles table"
+
+**Output:**
+```shell
+git checkout -b cats/cats-508/skill-access-users-roles
+```
+
+**Constraints:**
+*   Return nothing
+*   Run the resulting command
+*   Description must be concise (max 5 words)
+'''

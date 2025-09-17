@@ -20,7 +20,7 @@ Common instruction:
 
 Use the repository and available commands to fetch diffs and context:
 - In Diff mode run: !{git diff} (or !{git diff} {args} if args provided).
-- In MR mode fetch MR details using GitLab MCP tools (extract project path and MR ID from the URL), get MR description, title, metadata, and diff. If project branch/title contains a Jira ticket ([A-Z]\w+-\d+), fetch ticket from JIRA and include its description/comments for context.
+- In MR mode fetch MR details using GitLab MCP tools (extract project path and MR ID from the URL), get MR description, title, metadata, and diff.
 
 Analysis dimensions (apply relevant subset depending on mode):
 - Requirements (for MR): does code implement ticket requirements?
@@ -44,7 +44,6 @@ Output format (unified; adapt details depending on mode):
 
 Additional guidelines:
 - Run repository commands where needed to gather diffs and context.
-- If in MR mode, try to fetch Jira ticket when present for additional context.
 - Be concise and direct in each bullet; include minimal but precise code pointers and examples when suggesting fixes.
 - When reporting line numbers, prefer referencing the diff hunks or file paths as available.
 
